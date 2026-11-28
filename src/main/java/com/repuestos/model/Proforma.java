@@ -1,6 +1,7 @@
 package com.repuestos.model;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import lombok.*;
 
 @Entity
@@ -44,5 +45,16 @@ public class Proforma {
 
     @Column(name="total")
     private java.math.BigDecimal total;
+
+    @Column(name="vehiculo_cliente")
+    private String vehiculoCliente;
+
+    @Column(name="whatsapp")
+    private String whatsapp;
+
+    @OneToMany(mappedBy = "proforma", fetch = FetchType.LAZY)
+    @JsonManagedReference("proforma-detalles")
+    @Builder.Default
+    private java.util.List<DetalleProforma> detalles = new java.util.ArrayList<>();
 
 }

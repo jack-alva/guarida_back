@@ -1,6 +1,7 @@
 package com.repuestos.model;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 
 /** Cuenta de acceso; password_hash almacena únicamente el resultado de BCrypt. */
@@ -32,6 +33,7 @@ public class Usuario {
     private String correo;
 
     @Column(name="password_hash", nullable = false)
+    @JsonIgnore
     private String passwordHash;
 
     @Column(name="dni")

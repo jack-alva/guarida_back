@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface EstadoProformaRepository extends JpaRepository<EstadoProforma, Long> {
+    java.util.Optional<EstadoProforma> findByNombre(String nombre);
 }

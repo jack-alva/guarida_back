@@ -1,6 +1,7 @@
 package com.repuestos.model;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import lombok.*;
 
 @Entity
@@ -19,6 +20,7 @@ public class DetalleProforma {
 
     @ManyToOne
     @JoinColumn(name="id_proforma")
+    @JsonBackReference("proforma-detalles")
     private Proforma proforma;
 
     @ManyToOne
